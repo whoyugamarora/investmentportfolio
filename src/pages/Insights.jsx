@@ -1567,211 +1567,211 @@ export default function InsightsPage() {
 
 
       {/* ---------- Alerts Panel (render only when open) ---------- */}
-{alertsPanel && (
-  <div className="fixed inset-0 z-[90]">
-    {/* Backdrop */}
-    <div
-      className={[dark ? "bg-black/70" : "bg-black/50", "absolute inset-0"].join(" ")}
-      onClick={() => setAlertsPanel(false)}
-    />
-
-    {/* Modal */}
-    <div className="absolute inset-0 flex items-center justify-center p-4">
-      <div
-        className={[
-          "w-full max-w-3xl rounded-3xl border shadow-lg",
-          dark ? "bg-gray-950 border-white/10" : "bg-white border-black/10",
-        ].join(" ")}
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-      >
-        <div className="p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <FontAwesomeIcon icon={faBell} />
-            <div className="font-extrabold text-lg truncate">Alerts & Rules</div>
-            {alertsStatus === "loading" ? (
-              <Pill dark={dark} tone="info">Loading…</Pill>
-            ) : alertsStatus === "error" ? (
-              <Pill dark={dark} tone="warn">Error</Pill>
-            ) : null}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={addAlert}
-              className={[
-                "px-3 py-2 rounded-xl text-sm font-extrabold inline-flex items-center gap-2 border",
-                dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-black/10 hover:bg-gray-50",
-              ].join(" ")}
-            >
-              <FontAwesomeIcon icon={faGears} />
-              Add
-            </button>
-
-            <button
-              onClick={() => setAlertsPanel(false)}
-              className={[
-                "px-3 py-2 rounded-xl text-sm font-extrabold inline-flex items-center gap-2",
-                dark ? "bg-white/10 hover:bg-white/15" : "bg-gray-100 hover:bg-gray-200",
-              ].join(" ")}
-            >
-              <FontAwesomeIcon icon={faXmark} />
-              Close
-            </button>
-          </div>
-        </div>
-
-        <div className="p-5 space-y-4">
-          {/* Triggered */}
+      {alertsPanel && (
+        <div className="fixed inset-0 z-[90]">
+          {/* Backdrop */}
           <div
-            className={[
-              "p-4 rounded-3xl border",
-              triggeredAlerts.length
-                ? dark
-                  ? "bg-amber-500/10 border-amber-400/20"
-                  : "bg-amber-50 border-amber-200"
-                : dark
-                ? "bg-white/5 border-white/10"
-                : "bg-gray-50 border-black/10",
-            ].join(" ")}
-          >
-            <div className="font-extrabold flex items-center gap-2">
-              <FontAwesomeIcon icon={triggeredAlerts.length ? faTriangleExclamation : faCheck} />
-              Triggered today: {triggeredAlerts.length}
+            className={[dark ? "bg-black/70" : "bg-black/50", "absolute inset-0"].join(" ")}
+            onClick={() => setAlertsPanel(false)}
+          />
+
+          {/* Modal */}
+          <div className="absolute inset-0 flex items-center justify-center p-4">
+            <div
+              className={[
+                "w-full max-w-3xl rounded-3xl border shadow-lg",
+                dark ? "bg-gray-950 border-white/10" : "bg-white border-black/10",
+              ].join(" ")}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="p-5 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <FontAwesomeIcon icon={faBell} />
+                  <div className="font-extrabold text-lg truncate">Alerts & Rules</div>
+                  {alertsStatus === "loading" ? (
+                    <Pill dark={dark} tone="info">Loading…</Pill>
+                  ) : alertsStatus === "error" ? (
+                    <Pill dark={dark} tone="warn">Error</Pill>
+                  ) : null}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={addAlert}
+                    className={[
+                      "px-3 py-2 rounded-xl text-sm font-extrabold inline-flex items-center gap-2 border",
+                      dark ? "bg-white/5 border-white/10 hover:bg-white/10" : "bg-white border-black/10 hover:bg-gray-50",
+                    ].join(" ")}
+                  >
+                    <FontAwesomeIcon icon={faGears} />
+                    Add
+                  </button>
+
+                  <button
+                    onClick={() => setAlertsPanel(false)}
+                    className={[
+                      "px-3 py-2 rounded-xl text-sm font-extrabold inline-flex items-center gap-2",
+                      dark ? "bg-white/10 hover:bg-white/15" : "bg-gray-100 hover:bg-gray-200",
+                    ].join(" ")}
+                  >
+                    <FontAwesomeIcon icon={faXmark} />
+                    Close
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-5 space-y-4">
+                {/* Triggered */}
+                <div
+                  className={[
+                    "p-4 rounded-3xl border",
+                    triggeredAlerts.length
+                      ? dark
+                        ? "bg-amber-500/10 border-amber-400/20"
+                        : "bg-amber-50 border-amber-200"
+                      : dark
+                        ? "bg-white/5 border-white/10"
+                        : "bg-gray-50 border-black/10",
+                  ].join(" ")}
+                >
+                  <div className="font-extrabold flex items-center gap-2">
+                    <FontAwesomeIcon icon={triggeredAlerts.length ? faTriangleExclamation : faCheck} />
+                    Triggered today: {triggeredAlerts.length}
+                  </div>
+
+                  {triggeredAlerts.length ? (
+                    <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {triggeredAlerts.map((a) => (
+                        <div key={a.id} className={["p-3 rounded-2xl border", dark ? "bg-white/5 border-white/10" : "bg-white border-black/10"].join(" ")}>
+                          <div className="font-extrabold">{a.label}</div>
+                          <div className={["mt-1 text-sm", dark ? "text-gray-300" : "text-gray-700"].join(" ")}>
+                            Current:{" "}
+                            <span className="font-extrabold">
+                              {formatAlertValue(a.type, a.type === "dayGain" ? pack.totals.dayGain : pack.signals[a.type] || 0)}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className={["mt-2 text-sm", dark ? "text-gray-300" : "text-gray-700"].join(" ")}>No alerts triggered.</div>
+                  )}
+                </div>
+
+                {/* Alerts list */}
+                <div className="space-y-3">
+                  {alerts.map((a) => (
+                    <div key={a.id} className={["p-4 rounded-3xl border", dark ? "bg-white/5 border-white/10" : "bg-gray-50 border-black/10"].join(" ")}>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <div className="font-extrabold truncate">{a.label || "Alert"}</div>
+                            <Pill dark={dark} tone={a.severity === "warn" ? "warn" : a.severity === "bad" ? "bad" : "info"}>
+                              {String(a.severity || "info").toUpperCase()}
+                            </Pill>
+                            {a.enabled ? <Pill dark={dark} tone="good">Enabled</Pill> : <Pill dark={dark} tone="neutral">Disabled</Pill>}
+                          </div>
+                          <div className={["mt-1 text-xs", dark ? "text-gray-400" : "text-gray-600"].join(" ")}>
+                            Type: {a.type} {a.op} {a.value}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => toggleAlert(a.id, !a.enabled)}
+                            className={[
+                              "px-3 py-2 rounded-2xl text-xs font-extrabold border",
+                              a.enabled
+                                ? "bg-indigo-600 text-white border-indigo-600"
+                                : dark
+                                  ? "bg-white/5 border-white/10 hover:bg-white/10"
+                                  : "bg-white border-black/10 hover:bg-gray-50",
+                            ].join(" ")}
+                          >
+                            {a.enabled ? "On" : "Off"}
+                          </button>
+
+                          <button
+                            onClick={() => removeAlert(a.id)}
+                            className={[
+                              "px-3 py-2 rounded-2xl text-xs font-extrabold border",
+                              dark ? "bg-white/5 border-white/10 hover:bg-white/10 text-rose-200" : "bg-white border-black/10 hover:bg-gray-50 text-rose-700",
+                            ].join(" ")}
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 grid grid-cols-1 md:grid-cols-4 gap-2">
+                        <input
+                          value={a.label || ""}
+                          onChange={(e) => updateAlertField(a.id, { label: e.target.value })}
+                          className={[
+                            "px-3 py-2 rounded-2xl text-sm border outline-none",
+                            dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
+                          ].join(" ")}
+                          placeholder="Label"
+                        />
+
+                        <select
+                          value={a.type || "cashPct"}
+                          onChange={(e) => updateAlertField(a.id, { type: e.target.value })}
+                          className={[
+                            "px-3 py-2 rounded-2xl text-sm border outline-none",
+                            dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
+                          ].join(" ")}
+                        >
+                          <option value="cashPct">cashPct</option>
+                          <option value="biggestPct">biggestPct</option>
+                          <option value="uncomfortablePct">uncomfortablePct</option>
+                          <option value="dayGain">dayGain</option>
+                          <option value="weightedPE">weightedPE</option>
+                        </select>
+
+                        <select
+                          value={a.op || ">"}
+                          onChange={(e) => updateAlertField(a.id, { op: e.target.value })}
+                          className={[
+                            "px-3 py-2 rounded-2xl text-sm border outline-none",
+                            dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
+                          ].join(" ")}
+                        >
+                          <option value=">">{">"}</option>
+                          <option value="<">{"<"}</option>
+                          <option value=">=">{">="}</option>
+                          <option value="<=">{"<="}</option>
+                          <option value="==">{"=="}</option>
+                        </select>
+
+                        <input
+                          value={String(a.value ?? "")}
+                          onChange={(e) => updateAlertField(a.id, { value: Number(e.target.value) })}
+                          className={[
+                            "px-3 py-2 rounded-2xl text-sm border outline-none",
+                            dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
+                          ].join(" ")}
+                          placeholder="Value"
+                          type="number"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={["text-xs flex items-center gap-2", dark ? "text-gray-400" : "text-gray-600"].join(" ")}>
+                  <FontAwesomeIcon icon={faCircleInfo} />
+                  Alerts are evaluated using today’s computed signals (cash%, concentration%, etc.).
+                </div>
+              </div>
             </div>
-
-            {triggeredAlerts.length ? (
-              <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
-                {triggeredAlerts.map((a) => (
-                  <div key={a.id} className={["p-3 rounded-2xl border", dark ? "bg-white/5 border-white/10" : "bg-white border-black/10"].join(" ")}>
-                    <div className="font-extrabold">{a.label}</div>
-                    <div className={["mt-1 text-sm", dark ? "text-gray-300" : "text-gray-700"].join(" ")}>
-                      Current:{" "}
-                      <span className="font-extrabold">
-                        {formatAlertValue(a.type, a.type === "dayGain" ? pack.totals.dayGain : pack.signals[a.type] || 0)}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className={["mt-2 text-sm", dark ? "text-gray-300" : "text-gray-700"].join(" ")}>No alerts triggered.</div>
-            )}
-          </div>
-
-          {/* Alerts list */}
-          <div className="space-y-3">
-            {alerts.map((a) => (
-              <div key={a.id} className={["p-4 rounded-3xl border", dark ? "bg-white/5 border-white/10" : "bg-gray-50 border-black/10"].join(" ")}>
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <div className="font-extrabold truncate">{a.label || "Alert"}</div>
-                      <Pill dark={dark} tone={a.severity === "warn" ? "warn" : a.severity === "bad" ? "bad" : "info"}>
-                        {String(a.severity || "info").toUpperCase()}
-                      </Pill>
-                      {a.enabled ? <Pill dark={dark} tone="good">Enabled</Pill> : <Pill dark={dark} tone="neutral">Disabled</Pill>}
-                    </div>
-                    <div className={["mt-1 text-xs", dark ? "text-gray-400" : "text-gray-600"].join(" ")}>
-                      Type: {a.type} {a.op} {a.value}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => toggleAlert(a.id, !a.enabled)}
-                      className={[
-                        "px-3 py-2 rounded-2xl text-xs font-extrabold border",
-                        a.enabled
-                          ? "bg-indigo-600 text-white border-indigo-600"
-                          : dark
-                          ? "bg-white/5 border-white/10 hover:bg-white/10"
-                          : "bg-white border-black/10 hover:bg-gray-50",
-                      ].join(" ")}
-                    >
-                      {a.enabled ? "On" : "Off"}
-                    </button>
-
-                    <button
-                      onClick={() => removeAlert(a.id)}
-                      className={[
-                        "px-3 py-2 rounded-2xl text-xs font-extrabold border",
-                        dark ? "bg-white/5 border-white/10 hover:bg-white/10 text-rose-200" : "bg-white border-black/10 hover:bg-gray-50 text-rose-700",
-                      ].join(" ")}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-
-                <div className="mt-3 grid grid-cols-1 md:grid-cols-4 gap-2">
-                  <input
-                    value={a.label || ""}
-                    onChange={(e) => updateAlertField(a.id, { label: e.target.value })}
-                    className={[
-                      "px-3 py-2 rounded-2xl text-sm border outline-none",
-                      dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
-                    ].join(" ")}
-                    placeholder="Label"
-                  />
-
-                  <select
-                    value={a.type || "cashPct"}
-                    onChange={(e) => updateAlertField(a.id, { type: e.target.value })}
-                    className={[
-                      "px-3 py-2 rounded-2xl text-sm border outline-none",
-                      dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
-                    ].join(" ")}
-                  >
-                    <option value="cashPct">cashPct</option>
-                    <option value="biggestPct">biggestPct</option>
-                    <option value="uncomfortablePct">uncomfortablePct</option>
-                    <option value="dayGain">dayGain</option>
-                    <option value="weightedPE">weightedPE</option>
-                  </select>
-
-                  <select
-                    value={a.op || ">"}
-                    onChange={(e) => updateAlertField(a.id, { op: e.target.value })}
-                    className={[
-                      "px-3 py-2 rounded-2xl text-sm border outline-none",
-                      dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
-                    ].join(" ")}
-                  >
-                    <option value=">">{">"}</option>
-                    <option value="<">{"<"}</option>
-                    <option value=">=">{">="}</option>
-                    <option value="<=">{"<="}</option>
-                    <option value="==">{"=="}</option>
-                  </select>
-
-                  <input
-                    value={String(a.value ?? "")}
-                    onChange={(e) => updateAlertField(a.id, { value: Number(e.target.value) })}
-                    className={[
-                      "px-3 py-2 rounded-2xl text-sm border outline-none",
-                      dark ? "bg-white/5 border-white/10 text-gray-100" : "bg-white border-black/10 text-gray-900",
-                    ].join(" ")}
-                    placeholder="Value"
-                    type="number"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className={["text-xs flex items-center gap-2", dark ? "text-gray-400" : "text-gray-600"].join(" ")}>
-            <FontAwesomeIcon icon={faCircleInfo} />
-            Alerts are evaluated using today’s computed signals (cash%, concentration%, etc.).
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-)}
+      )}
 
-      {/* ---------- What-if Simulator (render only when open) ---------- */}
+      {/* ---------- What-if Simulator (render only when open) -------- */}
       {simOpen && (
         <div className="fixed inset-0 z-[80]">
           {/* Backdrop */}
