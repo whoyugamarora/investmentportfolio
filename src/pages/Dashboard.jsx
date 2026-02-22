@@ -68,7 +68,9 @@ function readCache(pid) {
 function writeCache(pid, data) {
   try {
     localStorage.setItem(cacheKeyFor(pid), JSON.stringify({ ts: nowMs(), data }));
-  } catch { }
+  } catch (e) {
+    console.warn("[Dashboard] writeCache failed:", e);
+  }
 }
 function isFresh(ts) {
   return typeof ts === "number" && nowMs() - ts < TTL_MS;
@@ -328,8 +330,8 @@ const Dashboard = () => {
         const json = await res.json();
         if (!alive) return;
         setAppsRows(Array.isArray(json) ? json : []);
-      } catch {
-        // ignore
+      } catch (e) {
+        console.warn("[Dashboard] Apps Script fetch for Firestore sync failed:", e);
       }
     })();
     return () => {
@@ -395,8 +397,8 @@ const Dashboard = () => {
         recompute(rows);
         setLastUpdated(new Date());
         writeCache(pid, rows);
-      } catch {
-        // keep cache view
+      } catch (e) {
+        console.warn("[Dashboard] Data fetch failed, keeping cached view:", e);
       } finally {
         setIsLoading(false);
       }

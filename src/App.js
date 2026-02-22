@@ -1,22 +1,29 @@
 // App.jsx
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./Authentication/firebase";
-import Dashboard from "./pages/Dashboard";
-import Research from "./pages/Research";
 import Login from "./Authentication/Login";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
-import XirrPage from "./pages/XirrPage";
-import GoalProjections from "./pages/GoalProjections";
-import ShareManager from "./pages/ShareManager";
-import PublicShare from "./pages/PublicShare";
-import HoldingDetail from "./pages/HoldingDetail";
-import NewsPage from "./pages/NewsPage";
-import WhatIf from "./pages/WhatIf";
-import CompanyNotes from "./pages/CompanyNotes";
-import InsightsPage from "./pages/Insights";
+
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Research = lazy(() => import("./pages/Research"));
+const XirrPage = lazy(() => import("./pages/XirrPage"));
+const GoalProjections = lazy(() => import("./pages/GoalProjections"));
+const ShareManager = lazy(() => import("./pages/ShareManager"));
+const PublicShare = lazy(() => import("./pages/PublicShare"));
+const HoldingDetail = lazy(() => import("./pages/HoldingDetail"));
+const NewsPage = lazy(() => import("./pages/NewsPage"));
+const WhatIf = lazy(() => import("./pages/WhatIf"));
+const CompanyNotes = lazy(() => import("./pages/CompanyNotes"));
+const InsightsPage = lazy(() => import("./pages/Insights"));
+
+const PageSpinner = () => (
+  <div className="flex justify-center items-center h-screen">
+    <FontAwesomeIcon icon={faSpinner} className="fa-spin text-2xl" />
+  </div>
+);
 
 function RequireAuth({ user, children }) {
   const location = useLocation();
@@ -46,6 +53,7 @@ const App = () => {
 
   return (
     <Router>
+      <Suspense fallback={<PageSpinner />}>
       <Routes>
         <Route
           path="/dashboard"
@@ -125,6 +133,7 @@ const App = () => {
         />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
+      </Suspense>
     </Router>
   );
 };

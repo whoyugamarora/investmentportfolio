@@ -1,5 +1,6 @@
 // src/pages/HoldingDetail.jsx
 import React, { useEffect, useMemo, useState, useCallback, useRef } from "react";
+import DOMPurify from "dompurify";
 import { useParams, useSearchParams, Link } from "react-router-dom";
 import SiteHeader from "../Components/SiteHeader";
 import { auth, db, storage } from "../Authentication/firebase";
@@ -53,7 +54,8 @@ function Preview({ md }) {
     s = s.replace(/\n{2,}/g, "</p><p class='mb-3'>").replace(/\n/g, "<br/>");
     return "<div class='leading-relaxed'><p class='mb-3'>" + s + "</p></div>";
   }, [md]);
-  return <div className="prose prose-sm max-w-none break-words text-gray-800" dangerouslySetInnerHTML={{ __html: html }} />;
+  const safeHtml = DOMPurify.sanitize(html);
+  return <div className="prose prose-sm max-w-none break-words text-gray-800" dangerouslySetInnerHTML={{ __html: safeHtml }} />;
 }
 
 /* ---------- Conviction UI ---------- */
@@ -244,11 +246,17 @@ function evalFormula(raw, get) {
     const v = get(r, c);
     return String(Number(v ?? 0));
   });
-  // Safe eval
-  // eslint-disable-next-line no-new-func
-  const fn = new Function(`return (${expr})`);
-  const out = fn();
-  return Number.isFinite(out) ? out : "";
+  // Safe eval: after substitution, only allow digits, arithmetic operators, parens, dots, whitespace.
+  // This prevents any injected identifiers (fetch, document, etc.) from executing.
+  if (!/^[\d\s.()+\-*/^eE]+$/.test(expr)) return "";
+  try {
+    // eslint-disable-next-line no-new-func
+    const fn = new Function(`"use strict"; return (${expr})`);
+    const out = fn();
+    return Number.isFinite(out) ? out : "";
+  } catch {
+    return "";
+  }
 }
 
 // Firestore can't store nested arrays. Encode rows (2D array) as map-of-maps.

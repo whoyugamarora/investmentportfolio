@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
+import DOMPurify from "dompurify";
 import { useParams, useSearchParams } from "react-router-dom";
 import SiteHeader from "../Components/SiteHeader"; // top nav/header
 import { auth, db } from "../Authentication/firebase";
@@ -513,7 +514,7 @@ export default function CompanyNotes() {
                 <label className="text-xs uppercase tracking-wide text-slate-500">Preview</label>
                 <div
                   className="mt-2 w-full h-[48vh] border rounded-lg p-3 overflow-auto prose prose-sm max-w-none"
-                  dangerouslySetInnerHTML={{ __html: html }}
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(html) }}
                 />
               </section>
             </div>
