@@ -32,21 +32,6 @@ function useAuthUid() {
     return uid;
 }
 
-// inside XirrPage component, above return()
-const addPortfolio = async () => {
-    if (!uidPath) return;
-    const name = prompt("Portfolio name?");
-    if (!name) return;
-
-    await addDoc(pCol(uidPath), {
-        name,
-        currentValue: 0,
-        currentValueAsOf: serverTimestamp(),
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-    });
-};
-
 
 /* ---------- UI primitives ---------- */
 function Modal({ open, onClose, title, children, actions, maxWidth = "max-w-lg" }) {
@@ -160,6 +145,7 @@ export default function XirrPage() {
     const [flowModal, setFlowModal] = useState({ open: false, mode: "add", pid: null, flow: null });
     const [confirmDel, setConfirmDel] = useState({ open: false, kind: "", pid: null, cf: null, name: "" });
     const [importModal, setImportModal] = useState({ open: false }); // single portfolio only
+    const [importError, setImportError] = useState("");
 
     /* ---- load portfolios ---- */
     useEffect(() => {
@@ -293,7 +279,7 @@ export default function XirrPage() {
     };
 
     /* ---------- CSV Import/Export ---------- */
-    const onOpenImport = () => setImportModal({ open: true });
+    const onOpenImport = () => { setImportError(""); setImportModal({ open: true }); };
     const doImportCsv = async (file) => {
         if (!uid || selectedIds.length !== 1 || !file) return;
         const pid = selectedIds[0];
@@ -307,7 +293,7 @@ export default function XirrPage() {
         const ai = header.indexOf("amount");
         const ni = header.indexOf("note");
         if (di === -1 || ai === -1) {
-            alert('CSV must include "Date" and "Amount" headers (and optional "Note").');
+            setImportError('CSV must include "Date" and "Amount" headers (and optional "Note").');
             return;
         }
 
@@ -321,7 +307,7 @@ export default function XirrPage() {
         }).filter((r) => r.date && Number.isFinite(r.amount));
 
         if (!rows.length) {
-            alert("No valid rows found.");
+            setImportError("No valid rows found in CSV.");
             return;
         }
 
@@ -481,7 +467,7 @@ export default function XirrPage() {
                             title="Create your first portfolio"
                             subtitle="Add a portfolio and start recording cashflows to compute XIRR."
                             primaryText="+ Add Portfolio"
-                            onPrimary={addPortfolio}
+                            onPrimary={openAddPortfolio}
                         />
                     ) : portfolios.length === 0 ? (
                         <div className="text-sm text-gray-500 dark:text-gray-400">No portfolios yet.</div>
@@ -843,10 +829,15 @@ export default function XirrPage() {
                     2024-12-20,1200,Dividend
                 </code>
             </p>
+            {importError && (
+                <div className="px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-sm">
+                    {importError}
+                </div>
+            )}
             <input
                 type="file"
                 accept=".csv,text/csv"
-                onChange={(e) => e.target.files?.[0] && doImportCsv(e.target.files[0])}
+                onChange={(e) => { setImportError(""); e.target.files?.[0] && doImportCsv(e.target.files[0]); }}
                 className="block w-full text-sm"
             />
         </div>

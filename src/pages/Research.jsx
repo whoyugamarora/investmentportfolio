@@ -104,7 +104,6 @@ export default function Research() {
 
   const handleLogout = async () => {
     await signOut(auth);
-    alert("Logged out!");
     navigate("/login");
   };
 

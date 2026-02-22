@@ -171,6 +171,7 @@ export default function WhatIf() {
   const [scenario, setScenario] = useState([]);
   const [move, setMove] = useState(0);
   const [baseCurrency] = useState("₹");
+  const [notice, setNotice] = useState(null); // { type: "success"|"error", msg: string }
 
   useEffect(() => {
     const off = auth.onAuthStateChanged((u) => setUid(u?.uid || null));
@@ -269,17 +270,24 @@ export default function WhatIf() {
   const updateRow = (id, patch) => setScenario(s => s.map(r => (r.id === id ? { ...r, ...patch } : r)));
 
   const saveScenarioLocal = () => {
-    try { localStorage.setItem("whatif:last", JSON.stringify({ at: new Date().toISOString(), move, scenario })); alert("Saved locally."); }
-    catch { alert("Could not save to localStorage."); }
+    try {
+      localStorage.setItem("whatif:last", JSON.stringify({ at: new Date().toISOString(), move, scenario }));
+      setNotice({ type: "success", msg: "Scenario saved locally." });
+    } catch {
+      setNotice({ type: "error", msg: "Could not save to localStorage." });
+    }
   };
   const loadScenarioLocal = () => {
     try {
       const raw = localStorage.getItem("whatif:last");
-      if (!raw) return alert("No saved scenario found.");
+      if (!raw) { setNotice({ type: "error", msg: "No saved scenario found." }); return; }
       const parsed = JSON.parse(raw);
       setMove(parsed.move ?? 0);
       setScenario(Array.isArray(parsed.scenario) ? parsed.scenario : []);
-    } catch { alert("Failed to load saved scenario."); }
+      setNotice({ type: "success", msg: "Scenario loaded." });
+    } catch {
+      setNotice({ type: "error", msg: "Failed to load saved scenario." });
+    }
   };
   const exportCSV = () => {
     const headers = ["Symbol","Name","Qty","AvgCost","BasePrice","AppliedMove(%)","ScenarioPrice","Cost","Value","P/L","Return(%)","Weight(Value)"];
@@ -322,6 +330,12 @@ export default function WhatIf() {
             <button className="px-3 py-1.5 rounded border" onClick={exportCSV}>Export CSV</button>
           </div>
         </div>
+        {notice && (
+          <div className={`mb-4 px-4 py-2 rounded border text-sm ${notice.type === "success" ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-rose-50 border-rose-200 text-rose-800"}`}>
+            {notice.msg}
+            <button className="ml-3 font-bold" onClick={() => setNotice(null)}>×</button>
+          </div>
+        )}
 
         <div className="grid gap-4 sm:grid-cols-3 mb-4">
           <div className="p-3 rounded border">
